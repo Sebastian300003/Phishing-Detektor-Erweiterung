@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing Detektor",
+  "version": "0.1.0",
+  "description": "Defensive Chrome-Erweiterung zur Erkennung verdaechtiger Phishing-Signale.",
+  "permissions": ["activeTab", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Phishing Detektor",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/page-collector.js", "src/content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

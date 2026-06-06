@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phishing Detektor</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <div>
+          <h1>Phishing Detektor</h1>
+          <p id="page-url" class="popup__url">Noch keine Seite analysiert</p>
+        </div>
+        <span id="risk-badge" class="risk-badge risk-badge--neutral">INFO</span>
+      </header>
+
+      <section class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Status</h2>
+        <p id="summary-text">Warte auf Analyse-Daten der aktuellen Seite.</p>
+        <p id="analysis-meta" class="analysis-meta">Score: -</p>
+      </section>
+
+      <section aria-labelledby="findings-title">
+        <h2 id="findings-title">Signale</h2>
+        <ul id="findings-list" class="findings">
+          <li class="findings__empty">Noch keine Signale vorhanden.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="./popup.js"></script>
+  </body>
+</html>
